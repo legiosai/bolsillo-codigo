@@ -31,4 +31,4 @@ Podés [abrir un issue](https://github.com/legiosai/bolsillo-codigo/issues) con 
 
 ## Licencias
 
-El código, la documentación, el catálogo ficticio y el arte de ejemplo se distribuyen con la [licencia MIT](LICENSE). Las fuentes DM Sans e Instrument Serif conservan sus respectivas licencias [SIL Open Font License](site/recursos/dm-OFL.txt) y [SIL Open Font License](site/recursos/instrument-OFL.txt). Los logos de las cadenas y las fotos comerciales que aparecen en el sitio de Rosario pertenecen a sus titulares y se gestionan aparte de esta distribución.
+El código, la documentación, el catálogo ficticio y el arte de ejemplo se distribuyen con la [licencia MIT](LICENSE). Las fuentes Geist y Geist Mono conservan su licencia [SIL Open Font License](site/recursos/geist-OFL.txt). Los logos de las cadenas y las fotos comerciales que aparecen en el sitio de Rosario pertenecen a sus titulares y se gestionan aparte de esta distribución.
