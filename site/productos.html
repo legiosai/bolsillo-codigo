@@ -3,32 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f8f7fc">
+  <meta name="theme-color" content="#000000">
   <title>Bolsillo · Productos</title>
   <link rel="icon" href="recursos/bolsillo.png">
   <link rel="stylesheet" href="bolsillo.css">
   <link rel="stylesheet" href="estilos.css">
+  <script src="tema.js"></script>
   <script type="module" src="comparar.js"></script>
 </head>
 <body class="catalog-page">
   <header class="mast"><div class="wrap mast-inner">
     <a class="brand" href="./" aria-label="Bolsillo, inicio"><span class="wallet" aria-hidden="true"></span>bolsillo<span class="brand-dot">.</span></a>
     <nav class="top-nav" aria-label="Principal"><a href="./">Mi compra</a><a href="productos.html" aria-current="page">Productos</a></nav>
-    <span class="ciudad"><i aria-hidden="true"></i>Rosario</span>
+    <span class="ciudad">Rosario</span>
+    <button id="tema" class="tema" type="button" aria-label="Cambiar tema">◐</button>
   </div></header>
-  <main class="wrap">
-    <p class="demo-aviso"><b>Catálogo de demostración.</b> Los comercios y los precios de este ejemplo son ficticios. <a href="https://bolsillo.legios.com.ar/">Ver los precios de Rosario</a>.</p>
+  <main class="wrap productos">
     <header class="intro"><div><h1>Comparar productos</h1><p>Compará marcas, presentaciones y precios en Rosario.</p></div><p id="fecha" class="date" aria-live="polite"></p></header>
-    <div class="layout">
-      <section class="catalog card" aria-labelledby="productos"><h2 id="productos">Productos</h2>
-        <label for="busqueda">Buscar en el catálogo</label>
+    <section class="bloque catalog" aria-labelledby="productos">
+      <header class="bloque-cabeza"><h2 id="productos">Productos</h2><label class="sub" for="busqueda">Buscar en el catálogo</label></header>
+      <div class="bloque-cuerpo">
         <input type="search" id="busqueda" placeholder="Ej. yerba, atún, huevos" autocomplete="off">
         <div class="tabs" aria-label="Mostrar productos"><button id="todos" type="button" aria-pressed="true">Todos</button><button id="favoritos" type="button" aria-pressed="false">Mis favoritos</button></div>
         <div id="catalog-list"></div>
-      </section>
-      <section id="comparacion" class="comparison card" aria-labelledby="seleccion"><p role="status">Cargando los precios…</p></section>
-    </div>
-    <footer><span>Bolsillo · Rosario, Argentina</span><a href="https://github.com/legiosai/bolsillo-codigo">Código abierto · MIT</a></footer>
+      </div>
+    </section>
+    <section id="comparacion" class="bloque comparison" aria-labelledby="seleccion"><p role="status">Cargando los precios…</p></section>
+    <footer><span>Bolsillo · Rosario, Argentina</span><span class="demo-aviso"><b>Catálogo de demostración</b>, con comercios y precios ficticios · <a href="https://bolsillo.legios.com.ar/">Ver los precios de Rosario</a></span><a href="https://github.com/legiosai/bolsillo-codigo">Código abierto · MIT</a></footer>
   </main>
 <p id="estado" class="sr-only" role="status"></p>
 </body></html>

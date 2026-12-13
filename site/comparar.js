@@ -1,5 +1,6 @@
 import {marcaTienda} from './tiendas.js';
 import {claveLista, escribirLista, leerLista, normalizar, plata, prepararCatalogo} from './lista.mjs';
+import {paginador} from './paginar.mjs';
 
 const el = (tag, text, cls) => {
   const node = document.createElement(tag);
@@ -16,6 +17,11 @@ try {
   favorites = new Set(Array.isArray(saved) ? saved.filter(x => typeof x === 'string') : []);
 } catch { favorites = new Set(); }
 let data, productosLista, cantidades, selected, onlyFavorites = false, order = 'envase';
+const acomodarCatalogo = paginador({
+  filas: () => byId('catalog-list').querySelectorAll(':scope > .product'),
+  bloque: byId('catalog-list').parentElement,
+  donde: byId('catalog-list').parentElement,
+});
 
 function visibleProducts() {
   const query = normalizar(byId('busqueda').value);
@@ -23,7 +29,8 @@ function visibleProducts() {
     (normalizar(p.nombre).includes(query) || p.ofertas.some(o => normalizar(o.nombre).includes(query))));
 }
 
-function renderCatalog() {
+// show: 'selected' abre la página que tiene el producto elegido y 'first' vuelve a la primera.
+function renderCatalog(show) {
   const products = visibleProducts();
   if (!products.some(p => p.id === selected)) {
     selected = products[0]?.id;
@@ -52,6 +59,7 @@ function renderCatalog() {
   byId('todos').setAttribute('aria-pressed', String(!onlyFavorites));
   byId('favoritos').setAttribute('aria-pressed', String(onlyFavorites));
   renderComparison();
+  acomodarCatalogo(show === 'selected' ? list.querySelector('[aria-pressed=true]') : show === 'first' ? list.firstElementChild : undefined);
 }
 
 function value(offer) {
@@ -78,9 +86,9 @@ function renderComparison() {
   const product = data.productos.find(p => p.id === selected);
   const heading = el('h2', product?.nombre || 'Elegí un producto');
   heading.id = 'seleccion';
-  if (!product) { area.append(heading); return; }
+  const head = el('header', undefined, 'bloque-cabeza');
+  if (!product) { head.append(heading); area.append(head); return; }
 
-  const head = el('div', undefined, 'producthead');
   const toggle = el('button', favorites.has(selected) ? 'Quitar de favoritos' : 'Guardar favorito', 'fav');
   toggle.type = 'button';
   toggle.setAttribute('aria-pressed', String(favorites.has(selected)));
@@ -108,14 +116,13 @@ function renderComparison() {
       byId('estado').textContent = product.nombre + ' · cantidad en tu lista: ' + cantidades[product.id];
     };
   }
-  const controls = el('div', undefined, 'sort');
   const groups = Object.entries(data.tiendas).map(([id, store]) => ({
     id, store, offers: product.ofertas.filter(o => o.tienda === id && value(o) !== null).sort((a,b) => (value(a) ?? Infinity) - (value(b) ?? Infinity) || a.precio - b.precio || a.nombre.localeCompare(b.nombre, 'es'))
   }));
   const available = groups.filter(g => g.offers.length);
   const sorter = el('select');
   sorter.id = 'orden';
-  const label = el('label','Comparar por '); label.htmlFor = 'orden';
+  const label = el('label','Comparar por ','sort'); label.htmlFor = 'orden';
   const units = ['envase', ...new Set(product.ofertas.map(o => o.porUnidad?.unidad).filter(Boolean))];
   for (const unit of units) {
     const option = el('option', unit === 'envase' ? 'precio del envase' : 'precio por ' + unitLabel[unit]);
@@ -125,10 +132,10 @@ function renderComparison() {
   sorter.value = order;
   sorter.onchange = () => { order = sorter.value; renderComparison(); byId('orden').focus(); };
   label.append(sorter);
-  controls.append(el('p',available.length + ' de ' + groups.length + ' cadenas con ofertas', 'small'),label);
-  area.append(head);
-  if (referencia) area.append(add);
-  area.append(controls);
+  if (referencia) head.append(add);
+  head.append(el('p',available.length + ' de ' + groups.length + ' cadenas con ofertas', 'sub'),label);
+  const body = el('div', undefined, 'bloque-cuerpo');
+  area.append(head, body);
   available.sort((a,b) => (value(a.offers[0]) ?? Infinity) - (value(b.offers[0]) ?? Infinity) || a.store.nombre.localeCompare(b.store.nombre,'es'));
   const rank = el('div',undefined,'rank');
   for (const {id,store,offers} of available) {
@@ -147,13 +154,13 @@ function renderComparison() {
     }
     rank.append(details);
   }
-  if (available.length) area.append(rank);
+  if (available.length) body.append(rank);
   for (const {id,store} of groups.filter(g => !g.offers.length)) {
     let reason = 'Datos incompletos en esta actualización.';
     if (store.disponible) reason = product.ofertas.some(o => o.tienda === id) ? 'Sin precio comparable en la unidad elegida.' : 'Sin oferta verificada para este producto.';
     const estado = el('p', undefined, 'unavailable small');
     estado.append(marcaTienda(id,store.nombre), ' · ' + reason);
-    area.append(estado);
+    body.append(estado);
   }
 }
 
@@ -182,9 +189,9 @@ async function init() {
   if (Date.now() - date.getTime() > 7 * 86400000) {
     byId('fecha').append(el('span',' · hace más de una semana','notice'));
   }
-  byId('todos').onclick = () => {onlyFavorites = false; renderCatalog();};
-  byId('favoritos').onclick = () => {onlyFavorites = true; renderCatalog();};
-  byId('busqueda').oninput = renderCatalog;
-  renderCatalog();
+  byId('todos').onclick = () => {onlyFavorites = false; renderCatalog('first');};
+  byId('favoritos').onclick = () => {onlyFavorites = true; renderCatalog('first');};
+  byId('busqueda').oninput = () => renderCatalog('first');
+  renderCatalog('selected');
 }
 init().catch(() => { byId('comparacion').replaceChildren(el('p','No se pudo cargar el catálogo. Volvé a abrir la página.','notice')); });

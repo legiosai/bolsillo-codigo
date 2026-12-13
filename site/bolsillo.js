@@ -1,5 +1,6 @@
 import {logoTienda, marcaTienda} from './tiendas.js';
 import {calcular, claveLista, escribirLista, leerLista, normalizar, plata, prepararCatalogo} from './lista.mjs';
+import {paginador} from './paginar.mjs';
 
 const $ = id => document.getElementById(id);
 const $n = (tag, texto, clase) => {
@@ -15,6 +16,11 @@ const boton = (texto, clase, accion) => {
   return b;
 };
 const dialogo = $('catalogo');
+const acomodarLista = paginador({
+  filas: () => $('items').querySelectorAll(':scope > .item'),
+  bloque: $('items').parentElement,
+  donde: document.querySelector('.list-tools'),
+});
 let productos, datos, cantidades, esEjemplo, busqueda = '';
 const porId = id => productos.find(p => p.id === id);
 
@@ -220,9 +226,7 @@ function verGanador(completas) {
   }
 
   const cabecera = $n('header', undefined, 'cab-pase');
-  const marca = $n('span', undefined, 'wallet');
-  marca.setAttribute('aria-hidden', 'true');
-  cabecera.append(marca, $n('span', 'Mi ticket'), marcaTienda(mejor.id, mejor.nombre));
+  cabecera.append($n('span', 'Mi ticket'), marcaTienda(mejor.id, mejor.nombre));
   const fotos = $n('div', undefined, 'fotos-pase');
   fotos.setAttribute('aria-hidden', 'true');
   for (const linea of mejor.lineas.slice(0, 3)) {
@@ -388,6 +392,7 @@ function render() {
   dibujarLista();
   dibujarRanking(completas);
   verGanador(completas);
+  acomodarLista();
 }
 
 async function iniciar() {
@@ -398,7 +403,7 @@ async function iniciar() {
   recuperar();
   const fecha = new Intl.DateTimeFormat('es-AR', {day:'numeric', month:'short', year:'numeric', timeZone:'America/Argentina/Buenos_Aires'}).format(new Date(datos.actualizado));
   $('fecha').textContent = 'Precios del ' + fecha;
-  if (Date.now() - Date.parse(datos.actualizado) > 7 * 86400000) $('fecha').append(' · hace más de una semana');
+  if (Date.now() - Date.parse(datos.actualizado) > 7 * 86400000) $('fecha').append($n('span', ' · hace más de una semana', 'notice'));
   $('agregar').onclick = () => abrirCatalogo();
   $('comparar-dos').onclick = compararDos;
   $('copiar').onclick = copiarLista;
