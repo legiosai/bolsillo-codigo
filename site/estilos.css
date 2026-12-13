@@ -1,44 +1,70 @@
-.catalog-page .intro { margin:22px 0 18px; padding:24px clamp(18px,3vw,34px); display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; border:1px solid #ded7f2; border-radius:24px; background:linear-gradient(110deg,#eee8fc,#faf7ed); }
-.intro h1 { color:#35245e; font-size:clamp(2rem,4vw,3.3rem); letter-spacing:-.075em; line-height:1.05; }
-.intro p { margin-top:7px; color:var(--muted); }
-.date, .small, .empty { font-size:.89rem; color:var(--muted); }
-.layout { display:grid; grid-template-columns:minmax(220px,.7fr) minmax(0,1.55fr); gap:18px; align-items:start; margin-bottom:26px; }
-.catalog h2, .comparison h2 { font-size:1.65rem; }
-.catalog label { display:block; margin:14px 0 6px; color:var(--muted); font-size:.91rem; }
-.tabs { display:flex; gap:4px; margin:10px 0; border-radius:16px; background:var(--lilac); padding:4px; }
-.tabs button { flex:1; padding:8px 4px; border:0; border-radius:12px; background:transparent; font-size:.9rem; }
-.tabs [aria-pressed=true] { background:white; color:var(--plum); font-weight:700; box-shadow:0 1px 3px #321e4d22; }
-#catalog-list { display:grid; gap:3px; }
-.product { display:flex; align-items:center; gap:10px; width:100%; min-height:45px; background:transparent; padding:5px 8px; text-align:left; border:1px solid transparent; border-radius:10px; }
-.product img { width:35px; height:35px; object-fit:contain; mix-blend-mode:multiply; }
-.product[aria-pressed=true] { background:var(--lilac); color:var(--plum); border-color:#e4daf9; font-weight:700; }
-.product:hover { background:var(--bg); }
-.producthead { display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap; }
-.fav { background:white; color:var(--plum); padding:8px 12px; border:1px solid var(--line); border-radius:18px; font-size:.88rem; }
-.fav[aria-pressed=true] { background:var(--lilac); border-color:#d4c7ef; }
-.comparison .primary { width:auto; margin-block:12px 0; font-size:.9rem; }
-.sort { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; padding:13px 0; gap:8px; }
-.sort label, .sort select { font-size:.88rem; }
-.sort select { padding:7px 8px; margin-left:5px; }
-.rank details { border-top:1px solid var(--line); }
-.rank summary, .offerline { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:13px; padding:13px 4px; }
-.rank summary:hover { background:var(--bg); }
-.rank .marca-tienda::before { content:'＋'; display:inline-block; width:18px; color:var(--purple); }
-.rank details[open] .marca-tienda::before { content:'−'; }
-.rank .amount { color:var(--plum); font-weight:700; }
-.money { text-align:right; }
-.caption { margin-top:3px; }
-.offerline { border-top:1px dashed var(--line); margin-left:9px; }
-.offerline a { overflow-wrap:anywhere; font-size:.94rem; }
-.unavailable, .empty { padding:10px 0; }
-.notice { background:#fff3d7; color:#5a3c15; border-radius:8px; padding:3px 7px; }
-@media (max-width:760px) {
-  .catalog-page .intro { margin:14px 0; padding:16px; gap:3px; }
-  .layout { grid-template-columns:1fr; gap:12px; }
-  #catalog-list { display:flex; overflow:auto; padding:2px 0 4px; }
-  .product { width:auto; white-space:nowrap; }
-  .product img { width:25px; height:25px; }
-  .tabs { max-width:290px; }
-  .catalog label { margin-top:9px; }
-  .rank summary, .offerline { gap:8px; }
+/* Productos: el catálogo y, al lado, el producto elegido en cada cadena. */
+.intro { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; padding: 36px 0 28px; }
+.intro h1 { color: var(--ink); font: 600 clamp(28px, 3.3vw, 40px) / 1.1 var(--font-sans); letter-spacing: -0.04em; }
+.intro p { margin-top: 8px; color: var(--text-2); font-size: 17px; }
+.intro .date, .empty { margin: 0; color: var(--muted); font-size: 13px; }
+.intro + .bloque { padding-top: 20px; border-top: 1px solid var(--line); }
+
+.tabs button { flex: 1; }
+#catalog-list { display: grid; }
+.product { display: flex; align-items: center; gap: 10px; width: calc(100% + 16px); min-height: 34px; margin-inline: -8px; padding: 3px 8px; border: 0; border-radius: var(--radius); background: transparent; color: var(--text); text-align: left; }
+.product img { width: 26px; height: 26px; padding: 2px; border-radius: var(--radius-sm); background: var(--photo); object-fit: contain; }
+.product:hover { background: var(--surface); }
+.product[aria-pressed=true] { background: var(--surface-2); color: var(--ink); font-weight: 500; }
+.catalog .pager { margin: 10px 0 0; justify-content: flex-end; }
+.empty { padding: 12px 0 0; }
+
+/* El producto elegido: sus botones en la línea del título y, debajo, cuántas cadenas lo tienen y por qué precio se ordena. */
+.comparison .bloque-cabeza { row-gap: 10px; }
+/* Un nombre largo puede ocupar dos líneas; con una mide lo mismo que los otros títulos. */
+.comparison h2 { padding: calc((var(--head) - 1.25em) / 2) 0; line-height: 1.25; white-space: normal; }
+.comparison .fav { align-self: start; margin-top: 4px; }
+.comparison .primary, .sort { grid-column: 1 / -1; justify-self: start; }
+.sort { color: var(--muted); font-size: 13px; white-space: nowrap; }
+.sort select { margin-left: 6px; padding: 3px 8px; color: var(--ink); font-size: 13px; }
+.rank { border-bottom: 1px solid var(--line); }
+.rank details { border-top: 1px solid var(--line); }
+.rank summary, .offerline { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 12px 0; }
+.rank .marca-tienda::before { content: '＋'; display: inline-block; width: 16px; color: var(--muted); font-weight: 400; }
+.rank details[open] .marca-tienda::before { content: '−'; }
+.rank .amount { color: var(--ink); font-weight: 500; }
+.caption { margin-top: 4px; color: var(--muted); font-size: 13px; }
+.money { text-align: right; font-family: var(--font-mono); font-size: 13px; font-variant-numeric: tabular-nums; }
+.money .caption { font-size: 12px; }
+.offerline { margin-left: 24px; border-top: 1px dashed var(--line); }
+.offerline a, .offerline > span { overflow-wrap: anywhere; color: var(--text-2); font-size: 13.5px; text-decoration-color: var(--line-strong); }
+.offerline a:hover { color: var(--ink); }
+.unavailable { padding: 12px 0 0; color: var(--muted); font-size: 13px; }
+.unavailable .marca-tienda { color: var(--text-2); vertical-align: middle; }
+
+/* En una computadora Productos también entra en una pantalla: el catálogo se pasa por páginas
+   y cada cadena es una fila de una línea. Los dos títulos comparten una fila, como en Mi compra. */
+@media (min-width: 900px) {
+  main.productos { display: grid; grid-template-columns: minmax(240px, 3fr) minmax(0, 7fr); grid-template-rows: auto auto 1fr auto; column-gap: var(--gap); padding-top: 22px; }
+  .intro { grid-column: 1 / -1; align-items: baseline; flex-wrap: nowrap; gap: 14px; padding: 0 0 18px; }
+  .intro > div { display: flex; align-items: baseline; gap: 14px; min-width: 0; }
+  .intro h1 { font: 600 20px / var(--head) var(--font-sans); letter-spacing: -0.035em; white-space: nowrap; }
+  .intro p { margin: 0; color: var(--muted); font-size: 13px; }
+  .intro .date { white-space: nowrap; }
+  .productos > .bloque { grid-row: 2 / 4; display: grid; grid-template-rows: subgrid; margin: 0; padding: 0; border: 0; }
+  .productos .bloque-cuerpo { align-self: start; min-width: 0; }
+  .productos > footer { grid-area: 4 / 1 / 5 / -1; align-self: end; margin-top: 0; padding: 18px 0 14px; }
+  .tabs { margin: 10px 0; }
+  .comparison .bloque-cabeza { grid-template-columns: minmax(0, 1fr) auto auto; gap: 0 8px; }
+  .comparison .fav { align-self: center; margin: 0; }
+  .comparison .primary { grid-column: auto; min-height: 32px; padding: 0 12px; font-size: 13.5px; }
+  .comparison .sub { grid-column: 1; }
+  .sort { grid-column: 2 / -1; justify-self: end; }
+  .rank summary { min-height: calc(var(--pitch) - 1px); padding-block: 0; }
+  .rank summary > div:first-child { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+  .rank .marca-tienda { flex: none; align-self: center; }
+  .rank summary .caption { margin: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .money { display: flex; flex-direction: row-reverse; align-items: baseline; gap: 14px; }
+  .money .caption { margin: 0; white-space: nowrap; }
+  .offerline { padding-block: 9px; }
+}
+@media (max-width: 580px) {
+  #catalog-list { display: flex; overflow-x: auto; gap: 4px; padding: 2px 0 6px; }
+  .product { width: auto; margin: 0; white-space: nowrap; }
+  .tabs { max-width: 300px; }
 }
